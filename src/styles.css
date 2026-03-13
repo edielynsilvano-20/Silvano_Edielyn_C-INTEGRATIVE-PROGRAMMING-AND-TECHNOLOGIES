@@ -1,1 +1,54 @@
-/* You can add global styles to this file, and also import other style files */
+body{
+font-family: Arial;
+background: linear-gradient(135deg,hsl(313, 68%, 75%),#ce72ba);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+
+background:rgb(204, 149, 197);
+padding:40px;
+border-radius:15px;
+width:350px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+
+text-align:center;
+
+}
+
+input,select{
+
+width:100%;
+padding:10px;
+margin:10px 0;
+
+border-radius:8px;
+border:1px solid #ddd;
+
+}
+
+button{
+
+width:100%;
+padding:10px;
+
+background:#c084fc;
+
+border:none;
+color:white;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#a855f7;
+
+}
