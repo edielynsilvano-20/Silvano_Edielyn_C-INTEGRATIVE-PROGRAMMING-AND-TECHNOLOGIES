@@ -1,64 +1,97 @@
 <div class="page">
 
-<div class="card">
+  <div class="card">
 
-<h2>Register</h2>
+    <h2>Register</h2>
 
-<input type="text" placeholder="Student ID" [(ngModel)]="studentId">
+    <input type="text" placeholder="Student ID"
+           [(ngModel)]="studentId"
+           #sid="ngModel"
+           required>
+    <p class="error" *ngIf="sid.invalid && submitted">
+      Student ID is required
+    </p>
 
-<input type="text" placeholder="Phone Number" [(ngModel)]="phone">
+    <input type="text" placeholder="Phone Number"
+           [(ngModel)]="phone"
+           #ph="ngModel"
+           pattern="[0-9]{11}"
+           required>
+    <p class="error" *ngIf="ph.invalid && submitted">
+      Phone number must be 11 digits
+    </p>
 
-<input type="email" placeholder="Email" [(ngModel)]="email">
+    <input type="email" placeholder="Email"
+           [(ngModel)]="email"
+           #em="ngModel"
+           required>
+    <p class="error" *ngIf="em.invalid && submitted">
+      Enter a valid email
+    </p>
 
-<input type="text" placeholder="Username" [(ngModel)]="username">
+    <input type="text" placeholder="Username"
+           [(ngModel)]="username"
+           #un="ngModel"
+           minlength="3"
+           required>
+    <p class="error" *ngIf="un.invalid && submitted">
+      Username must be at least 3 characters
+    </p>
 
-<input type="password" placeholder="Password" [(ngModel)]="password">
+    <input type="password" placeholder="Password"
+           [(ngModel)]="password"
+           #pw="ngModel"
+           minlength="6"
+           required>
+    <p class="error" *ngIf="pw.invalid && submitted">
+      Password must be at least 6 characters
+    </p>
 
-<select [(ngModel)]="role">
-<option>Student</option>
-<option>Admin</option>
-</select>
+    <select [(ngModel)]="role">
+      <option>Student</option>
+      <option>Admin</option>
+    </select>
 
-<button (click)="register()">Register</button>
+    <button (click)="register()">Register</button>
 
-<p class="loginLink">Already have an account? Login</p>
+    <p class="loginLink">Already have an account? Login</p>
 
-<div class="loginBox">
+    <div class="loginBox">
 
-<input type="email" placeholder="Email" [(ngModel)]="loginEmail">
+      <input type="email" placeholder="Email" [(ngModel)]="loginEmail">
 
-<input type="password" placeholder="Password" [(ngModel)]="loginPassword">
+      <input type="password" placeholder="Password" [(ngModel)]="loginPassword">
 
-<button (click)="login()">Login</button>
+      <button (click)="login()">Login</button>
 
-</div>
+    </div>
 
-<table>
+    <table>
 
-<tr>
-<th>Student ID</th>
-<th>Phone</th>
-<th>Username</th>
-<th>Email</th>
-<th>Role</th>
-</tr>
+      <tr>
+        <th>Student ID</th>
+        <th>Phone</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+      </tr>
 
-<tr *ngFor="let user of users">
+      <tr *ngFor="let user of users">
 
-<td>{{user.studentId}}</td>
-<td>{{user.phone}}</td>
-<td>{{user.username}}</td>
-<td>{{user.email}}</td>
-<td>{{user.role}}</td>
+        <td>{{user.studentId}}</td>
+        <td>{{user.phone}}</td>
+        <td>{{user.username}}</td>
+        <td>{{user.email}}</td>
+        <td>{{user.role}}</td>
 
-</tr>
+      </tr>
 
-</table>
+    </table>
 
-<p class="success" *ngIf="message">
-{{message}}
-</p>
+    <p class="success" *ngIf="message">
+      {{message}}
+    </p>
 
-</div>
+  </div>
 
 </div>

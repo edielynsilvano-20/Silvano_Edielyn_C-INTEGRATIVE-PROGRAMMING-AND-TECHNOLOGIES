@@ -128,3 +128,10 @@ max-width:60px;
 white-space:normal;
 
 }
+
+.error{
+color:red;
+font-size:13px;
+margin-top:-5px;
+margin-bottom:10px;
+}
