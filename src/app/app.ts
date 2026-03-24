@@ -25,6 +25,8 @@ export class App implements OnInit {
   submitted = false; 
 
   users: any[] = [];
+ searchText = '';
+ editIndex: number | null = null;
 
   ngOnInit() {
     const savedUsers = localStorage.getItem('users');
@@ -34,37 +36,71 @@ export class App implements OnInit {
   }
 
   register() {
-    
-    this.submitted = true;
 
-    
-    if (!this.studentId || !this.phone || !this.email || !this.username || !this.password) {
-      this.message = "Please fill in all required fields.";
-      return;
-    }
+this.submitted = true;
 
-    const newUser = {
-      studentId: this.studentId,
-      phone: this.phone,
-      email: this.email,
-      username: this.username,
-      password: this.password,
-      role: this.role
-    };
+if (!this.studentId || !this.phone || !this.email || !this.username || !this.password) {
+  this.message = "Please fill in all required fields.";
+  return;
+}
 
-    this.users.push(newUser);
-    localStorage.setItem('users', JSON.stringify(this.users));
+const newUser = {
+  studentId: this.studentId,
+  phone: this.phone,
+  email: this.email,
+  username: this.username,
+  password: this.password,
+  role: this.role
+};
 
-    this.message = "Registration successful";
+if (this.editIndex !== null) {
 
-    
-    this.studentId = '';
-    this.phone = '';
-    this.email = '';
-    this.username = '';
-    this.password = '';
-    this.submitted = false; 
-  }
+  this.users[this.editIndex] = newUser;
+  this.message = "User updated";
+  this.editIndex = null;
+
+} else {
+
+  this.users.push(newUser);
+  this.message = "Registration successful";
+
+}
+
+localStorage.setItem('users', JSON.stringify(this.users));
+
+this.studentId = '';
+this.phone = '';
+this.email = '';
+this.username = '';
+this.password = '';
+this.submitted = false;
+
+}
+
+editUser(index:number){
+
+const user = this.users[index];
+
+this.studentId = user.studentId;
+this.phone = user.phone;
+this.email = user.email;
+this.username = user.username;
+this.password = user.password;
+this.role = user.role;
+
+this.editIndex = index;
+
+}
+
+deleteUser(index:number){
+
+this.users.splice(index,1);
+
+localStorage.setItem('users', JSON.stringify(this.users));
+
+this.message = "User deleted";
+
+}
 
   login() {
     const found = this.users.find(
@@ -78,4 +114,17 @@ export class App implements OnInit {
     }
   }
 
+  filteredUsers(){
+
+if(!this.searchText){
+return this.users;
 }
+
+return this.users.filter(user =>
+user.username.toLowerCase().includes(this.searchText.toLowerCase())
+);
+
+}
+
+}
+
